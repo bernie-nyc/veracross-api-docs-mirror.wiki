@@ -1,0 +1,102 @@
+> [Home](Home) · [Concepts](General-Principles) · [Guides](Making-a-Data-API-Request) · [Diagrams](OAuth-SSO-Login-Flow) · [Changelog](Data-API-Changelog) · [Data API](Data-API) · [Authorization API](Authorization-API) · [Files API](Files-API)
+>
+> Data API / Non-Academics: Classes / Update Non-Academics: Classes · [source site](https://api-docs.veracross.com/)
+
+---
+
+
+# Update Non-Academics: Classes
+
+
+## PATCH `/non-academics/classes/{id}`
+
+
+Update Non-Academics: Classes
+
+
+**Path parameters:**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes | Internal Class ID |
+
+
+**Header parameters:**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `X-API-Revision` | string |  | API Revision |
+
+
+### Request body
+
+
+**Content type:** `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `data` | object | yes |  |
+
+<details><summary><code>data</code> — nested object fields</summary>
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer <small>read-only</small> |  | Internal Class ID |
+| `class_id` | string <small>max 20</small> |  | Class ID  Class ID associated with this class. School-defined value. Must be unique in the school year. Special characters, punctuation, and spaces are not sufficient for uniqueness.     Example: GYM 1 and GYM: 1 are not unique. GYM 1a and GYM 1b are unique. |
+| `description` | string <small>max 80</small> |  | Description |
+| `status` | integer |  | Status  Status of the class (active, future, etc.) |
+| `school_year` | integer |  | School Year |
+| `begin_date` | string |  | Begin Date |
+| `end_date` | string |  | End Date |
+| `primary_grade_level_id` | integer |  | Primary Grade Level ID |
+| `school_level` | integer |  | School Level |
+| `internal_course_id` | integer |  | Course ID |
+| `primary_teacher_id` | integer |  | Teacher ID |
+| `room_id` | integer |  | Room ID |
+| `virtual_meeting_url` | string <small>max 2000</small> |  | Virtual Meeting URL  To toggle the display of this field in the daily student/faculty schedule, update the configuration on the Website Configuration tab. |
+| `subject_id` | integer |  | Subject |
+| `parent_portal_visibility` | integer |  | Parent Portal Visibility  Indicates whether this class will display on the Parent Portal |
+| `parent_portal_assignment_display` | integer |  | Parent Portal Assignment Display  Indicates whether assigments and assignment grades display on the Parent Portal |
+| `student_portal_visibility` | integer |  | Student Portal Visibility  Indicates whether this class will display on the Student Portal |
+| `student_portal_assignment_display` | integer |  | Student Portal Assignment Display  Indicates whether assigments and assignment grades display on the Student Portal |
+| `internal_group_id` | integer |  | System Group ID |
+| `last_modified_date` | string <small>read-only</small> |  | Last Modified Date |
+
+</details>
+
+### Responses
+
+
+**204** — No Content
+
+
+- `X-API-Revision`: API Revision
+
+**4XX** — > Note: Be sure to check the HTTP response code for these errors as well
+
+
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `error` | string | yes | The description of the error |
+| `error_id` | string | yes | A unique ID for this specific error. Please provide this error id when you ask for help with an error. |
+
+**5XX** — > Note: Be sure to check the HTTP response code for these errors as well
+
+
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `error` | string | yes | The description of the error |
+| `error_id` | string | yes | A unique ID for this specific error. Please provide this error id when you ask for help with an error. |
+
+---
+
+*Auto-mirrored from [https://api-docs.veracross.com/](https://api-docs.veracross.com/). Raw OpenAPI spec: [repo](https://github.com/bernie-nyc/veracross-api-docs-mirror).*

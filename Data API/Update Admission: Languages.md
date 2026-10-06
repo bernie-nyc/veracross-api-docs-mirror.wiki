@@ -1,0 +1,93 @@
+> [Home](Home) · [Concepts](General-Principles) · [Guides](Making-a-Data-API-Request) · [Diagrams](OAuth-SSO-Login-Flow) · [Changelog](Data-API-Changelog) · [Data API](Data-API) · [Authorization API](Authorization-API) · [Files API](Files-API)
+>
+> Data API / Admission: Languages / Update Admission: Languages · [source site](https://api-docs.veracross.com/)
+
+---
+
+
+# Update Admission: Languages
+
+
+## PATCH `/admission/languages/{id}`
+
+
+Update Admission: Languages
+
+
+**Path parameters:**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer | yes | Person Language ID |
+
+
+**Header parameters:**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `X-API-Revision` | string |  | API Revision |
+
+
+### Request body
+
+
+**Content type:** `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `data` | object | yes |  |
+
+<details><summary><code>data</code> — nested object fields</summary>
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | integer <small>read-only</small> |  | Person Language ID |
+| `person_id` | integer |  | Person ID |
+| `language` | integer |  | Language |
+| `is_primary` | boolean |  | Primary Code |
+| `reading_proficiency` | integer |  | Reading Proficiency |
+| `writing_proficiency` | integer |  | Writing Proficiency |
+| `speaking_proficiency` | integer |  | Speaking Proficiency |
+| `listening_proficiency` | integer |  | Listening Proficiency |
+| `years_studying` | integer |  | Years Studying |
+| `spoken_at_home` | boolean |  | Spoken At Home |
+| `notes` | string <small>max 255</small> |  | Notes |
+
+</details>
+
+### Responses
+
+
+**204** — No Content
+
+
+- `X-API-Revision`: API Revision
+
+**4XX** — > Note: Be sure to check the HTTP response code for these errors as well
+
+
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `error` | string | yes | The description of the error |
+| `error_id` | string | yes | A unique ID for this specific error. Please provide this error id when you ask for help with an error. |
+
+**5XX** — > Note: Be sure to check the HTTP response code for these errors as well
+
+
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `error` | string | yes | The description of the error |
+| `error_id` | string | yes | A unique ID for this specific error. Please provide this error id when you ask for help with an error. |
+
+---
+
+*Auto-mirrored from [https://api-docs.veracross.com/](https://api-docs.veracross.com/). Raw OpenAPI spec: [repo](https://github.com/bernie-nyc/veracross-api-docs-mirror).*

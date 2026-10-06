@@ -1,0 +1,114 @@
+> [Home](Home) · [Concepts](General-Principles) · [Guides](Making-a-Data-API-Request) · [Diagrams](OAuth-SSO-Login-Flow) · [Changelog](Data-API-Changelog) · [Data API](Data-API) · [Authorization API](Authorization-API) · [Files API](Files-API)
+>
+> Data API / Academics: Student Daily Schedules / List Academics: Student Daily Schedules · [source site](https://api-docs.veracross.com/)
+
+---
+
+
+# List Academics: Student Daily Schedules
+
+
+## GET `/academics/student_daily_schedules`
+
+
+List Academics: Student Daily Schedules
+
+
+**Query parameters:**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `person_id` | integer | yes | Person ID |
+| `calendar_date` | string |  | Calendar Date |
+| `item_type` | string |  | Item Type |
+| `on_or_after_calendar_date` | string |  | Calendar Date |
+| `on_or_before_calendar_date` | string |  | Calendar Date |
+| `record_type_is_not` | string |  | Record Type |
+| `school_year` | integer |  | School Year |
+
+
+**Header parameters:**
+
+| Name | Type | Required | Description |
+|---|---|---|---|
+| `X-Page-Number` | integer |  | Page number |
+| `X-Page-Size` | integer |  | Number of records per page (for collection endpoints) |
+| `X-API-Value-Lists` | string |  | Include Value Lists in response |
+| `X-API-Revision` | string |  | API Revision |
+
+
+### Responses
+
+
+**200** — OK
+
+
+- `X-API-Revision`: API Revision
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `data` | array<object> | yes |  |
+| `value_lists` | array<object> <small>read-only</small> |  | Present only with header `X-API-Value-Lists = include` |
+
+<details><summary><code>data</code> — array item fields</summary>
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `person_id` | integer | yes | Person ID |
+| `record_id` | integer | yes | Record Fk |
+| `record_type` | string <small>max 15</small> | yes | Record Type |
+| `calendar_date` | string | yes | Calendar Date |
+| `start_time` | string <small>read-only</small> | yes | Start Time |
+| `end_time` | string <small>read-only</small> | yes | End Time |
+| `item_description` | string <small>max 200</small> | yes | Item Description |
+| `item_type` | string <small>max 50</small> | yes | Item Type |
+| `day_description` | string <small>max 103</small> | yes | Day Description |
+| `period` | string <small>max 50</small> | yes | Period |
+| `period_abbreviation` | string <small>max 6</small> | yes | Period Abbreviation |
+| `item_location` | string <small>max 255</small> | yes | Item Location |
+| `teacher` | string <small>max 500</small> | yes | Teacher |
+| `item_status` | string <small>max 50</small> | yes | Schedule Item Status |
+| `virtual_meeting_url` | string <small>max 2000</small> | yes | Virtual Meeting URL |
+
+</details>
+
+<details><summary><code>value_lists</code> — array item fields</summary>
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `fields` | array<string> | yes | An array of field names from `data` that this value list goes with |
+| `items` | array<object> | yes | An array of value list items whose `id` field matches the value in the response data |
+| `categories` | array<object> | yes | An array of "category" objects, which allow you to partition the value list items according to their category field |
+
+</details>
+
+**4XX** — > Note: Be sure to check the HTTP response code for these errors as well
+
+
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `error` | string | yes | The description of the error |
+| `error_id` | string | yes | A unique ID for this specific error. Please provide this error id when you ask for help with an error. |
+
+**5XX** — > Note: Be sure to check the HTTP response code for these errors as well
+
+
+
+Content type: `application/json`
+
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `error` | string | yes | The description of the error |
+| `error_id` | string | yes | A unique ID for this specific error. Please provide this error id when you ask for help with an error. |
+
+---
+
+*Auto-mirrored from [https://api-docs.veracross.com/](https://api-docs.veracross.com/). Raw OpenAPI spec: [repo](https://github.com/bernie-nyc/veracross-api-docs-mirror).*
