@@ -58,12 +58,13 @@ Content type: `application/json`
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `person_id` | integer | yes | Person ID  A person record must exist before creating a user account for the person record. |
+| `person_id` | integer <small>read-only</small> | yes | Person ID  A person record must exist before creating a user account for the person record. |
 | `username` | string <small>max 128</small> | yes | Username |
-| `external_username` | string <small>max 255</small> | yes | External Username  The username in your external login provider. If you are not using an external provider, leave blank and the system will generate a username for the user based on username configuration set up in Axiom. |
-| `account_type` | integer | yes | Account Type |
-| `primary_portal` | string <small>max 200</small> | yes | Primary Portal |
+| `external_username` | string <small>max 255</small> <small>read-only</small> | yes | External Username  The username in your external login provider. If you are not using an external provider, leave blank and the system will generate a username for the user based on username configuration set up in Axiom. |
+| `account_type` | integer <small>read-only</small> | yes | Account Type |
 | `status` | integer | yes | Account Status  For Veracross accounts without associated external accounts. |
+| `mfa_status` | integer | yes | MFA Status |
+| `primary_portal` | string <small>max 200</small> <small>read-only</small> | yes | Primary Portal |
 | `security_roles` | string <small>read-only</small> | yes | Security Roles |
 | `last_login_date` | string <small>read-only</small> | yes | Last Login Date  The last time this user successfully logged in to Veracross (excludes impersonated logins). |
 
