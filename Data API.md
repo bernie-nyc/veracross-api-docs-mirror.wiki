@@ -8,7 +8,7 @@
 # Overview: Data API
 
 
-This service documents **443** operations/schemas across **169** groups.
+This service documents **442** operations/schemas across **169** groups.
 
 
 ### Academics: Assignment Grades
@@ -865,10 +865,9 @@ This service documents **443** operations/schemas across **169** groups.
 
 
 - [Delete Person Accounts](Delete-Person-Accounts) `DELETE`  
-- [Update Person Accounts](Update-Person-Accounts) `PATCH`  
 - [Read Person Accounts](Read-Person-Accounts) `GET`  
-- [Create Person Accounts](Create-Person-Accounts) `POST`  
 - [List Person Accounts](List-Person-Accounts) `GET`  
+- [Create Person Accounts](Create-Person-Accounts) `POST`  
 
 
 ### Person Citizenships
